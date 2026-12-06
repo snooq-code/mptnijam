@@ -1,8 +1,0 @@
-/* Screen: ridepin (driver arriving and ride PIN) */
-V.ridepin=()=>`<div class="pg">${bkt('home','Driver arriving','Pickup: Office, Koramangala')}${MAP(190)}
-<div class="card row" style="margin-top:12px"><div class="g"><span>Arriving in</span><div class="eta gold" id="eta">2:57</div></div><div style="text-align:right"><span>Plate</span><b class="d" style="font-size:18px">KA 01 MX 4821</b></div></div>
-<div class="card" style="margin-top:12px;text-align:center"><b>Share this PIN with your driver</b><div class="pin" style="margin-top:12px">${[...'4829'].map((c,i)=>`<i style="animation-delay:${i*.12}s">${c}</i>`).join('')}</div></div>
-<div class="card row" style="margin-top:12px" onclick="go('driverp')"><div class="av">RK</div><div class="g"><b>Ravi Kumar</b><span>★ 4.92 · White Nexon EV</span></div><button class="ibtn" onclick="event.stopPropagation();toast('Calling Ravi')" aria-label="Call">${ic('phone',20)}</button><button class="ibtn" onclick="event.stopPropagation();go('help')" aria-label="Chat">${ic('chat',20)}</button></div>
-<div class="row" style="gap:8px;margin-top:12px"><button class="card g" style="border:0;color:var(--ink);font:700 12px Figtree" onclick="toast('Trip link copied')">${ic('up',20)}<div style="margin-top:4px">Share trip</div></button><button class="card g" style="border:0;color:var(--ink);font:700 12px Figtree" onclick="go('safety')">${ic('shield',20)}<div style="margin-top:4px">Safety</div></button><button class="card g" style="border:0;color:var(--ink);font:700 12px Figtree" onclick="go('cancel')">${ic('out',20)}<div style="margin-top:4px">Cancel</div></button></div>
-<button class="btn" style="margin-top:14px" onclick="go('ride')">Driver has arrived (demo)</button></div>`;
-A.ridepin=()=>A.taxi();

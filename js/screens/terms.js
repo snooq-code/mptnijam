@@ -1,2 +1,0 @@
-/* Screen: terms */
-V.terms=()=>`<div class="pg">${bkt('profile','About Yellu')}<div style="text-align:center;margin:10px 0 20px"><div class="orb" style="width:80px;height:80px;margin:auto"><i></i><i></i><b style="width:24px;height:24px;margin:-12px"></b></div><h2 style="margin:14px 0 0">YELLU</h2><span class="sub">Version 3.2.0</span></div><div class="card menu">${['Terms of service','Privacy policy','Open-source licences','Rate Yellu on the store'].map(t=>`<button onclick="toast('${t}')">${t}<span class="chev">${CH}</span></button>`).join('')}</div></div>`;

@@ -1,4 +1,0 @@
-/* Screen: rhist (your trips) */
-V.rhist=()=>`<div class="pg">${bkt('taxihub','Your trips')}<div class="row" style="gap:8px">${[['24','Rides'],['₹4,860','Spent'],['18 kg','CO₂ saved']].map(x=>`<div class="card g" style="text-align:center;padding:12px"><div class="d gold" style="font-size:20px">${x[0]}</div><span class="sub">${x[1]}</span></div>`).join('')}</div>
-<div class="seg">${['Past','Upcoming'].map((t,i)=>`<button class="${S.tb==i?'on':''}" onclick="S.tb=${i};go('rhist',1)">${t}</button>`).join('')}</div>
-${S.tb?R('clock','Airport pickup','Tomorrow, 5:30 AM · Scheduled','<button class="pill" onclick="event.stopPropagation();toast(\'Ride cancelled\')">Cancel</button>',"go('sched')"):[['Office to Indiranagar','Yesterday · EV Prime','₹178'],['Airport drop','28 Nov · XL','₹842'],['Home to Forum Mall','22 Nov · Mini','₹126'],['Office to Home','20 Nov · EV Prime','₹190']].map(x=>R('car',x[0],x[1],`<b>${x[2]}</b>`,"go('tripdet')")).join('')}${TB('rhist')}</div>`;

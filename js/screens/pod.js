@@ -1,2 +1,0 @@
-/* Screen: pod */
-V.pod=()=>`<div class="pg">${bkt('chist','Proof of delivery','YLU-1977 · 3 Dec, 4:12 PM')}<div class="fh" style="height:170px"><div style="font-size:84px">📦</div></div>${R('check','Delivered to Aarav','PIN verified at the door','')}${R('pin','Jayanagar, 4th T Block','Left with the person','')}${R('user','Sana M.','★ 4.9 · Courier partner','')}<button class="btn k" onclick="toast('Delivery proof saved')">Download proof</button></div>`;
