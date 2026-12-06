@@ -1,0 +1,2 @@
+/* Screen: redeem */
+V.redeem=()=>`<div class="pg">${bkt('rewards','Redeem coins',S.coins+' coins available')}${[['gift','₹100 wallet credit',500],['car','Free ride up to ₹150',800],['food','Free dessert',300],['bed','₹500 off hotels',1500]].map(x=>R(x[0],x[1],x[2]+' coins',`<button class="pill" style="background:var(--y);color:#14120B" onclick="${S.coins>=x[2]?`S.coins-=${x[2]};toast('Redeemed');go('redeem',1)`:`toast('Not enough coins')`}">Redeem</button>`)).join('')}</div>`;
