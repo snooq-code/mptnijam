@@ -1,0 +1,20 @@
+/* Screen: taxihub (Rides home with taxi menu) */
+V.taxihub=()=>`<div class="pg"><div class="top"><button class="ibtn" onclick="go('home')" aria-label="Back">${ic('back')}</button><div class="g"><div class="sub" style="margin:0;letter-spacing:.25em">YELLU</div><b class="d gold" style="font-size:22px">Rides</b></div><button class="ibtn" onclick="go('ridepref')" aria-label="Preferences">${ic('user')}</button></div>
+<h1>Where would you<br><span class="gold">like to go?</span></h1>
+<div class="srch" onclick="go('pick')" style="cursor:pointer"><span style="width:10px;height:10px;border-radius:50%;background:var(--y)"></span><span class="g" style="color:var(--ink);font-weight:600">Where to?</span><span class="pill" onclick="event.stopPropagation();go('sched')">${ic('clock',14)} Now</span></div>
+<h2 style="margin-top:6px">Book a ride</h2>
+<div class="bgrid b3">${[[autoSvg(92),'Auto','from ₹30',"go('auto')"],[carSvg(92),'Car','from ₹142',"go('taxi')"],[vanSvg(92),'Van','from ₹208',"S.vm=0;go('van')"]].map(x=>`<button class="bt" onclick="${x[3]}"><div class="art">${x[0]}</div><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>
+<h2>Airport and carpool</h2>
+<div class="bgrid b2">${[['up','Airport','Fixed price transfers',"go('airport')"],['user','Carpool','Share a ride, save up to 40%',"go('share')"]].map(x=>`<button class="bw" onclick="${x[3]}"><div class="chip">${ic(x[0],34)}</div><div><b>${x[1]}</b><span>${x[2]}</span></div></button>`).join('')}</div>
+<h2>Rentals</h2>
+<div class="bgrid b2">${[[carSvg(96),'Car rental','Hourly, with driver',"go('rental')"],[vanSvg(96),'Van rental','Family and farm goods',"S.vm=1;go('van')"],[busSvg(96),'Bus rental','Weddings and pilgrimages',"go('bus')"],[bikeSvg(96),'Bike rental','Ride on your own',"go('bike')"]].map(x=>`<button class="bt wide" onclick="${x[3]}"><div class="art">${x[0]}</div><b>${x[1]}</b><span>${x[2]}</span></button>`).join('')}</div>
+<h2>More</h2>
+<div class="tgrid">${[['hist','Schedule','sched'],['list','Trips','rhist'],['shield','Safety','safety'],['help','Lost item','lost']].map(x=>`<button onclick="go('${x[2]}')"><div class="chip">${ic(x[0],22)}</div>${x[1]}</button>`).join('')}</div>
+<h2>Cars near you</h2><div class="map" style="height:170px"><svg viewBox="0 0 330 170" preserveAspectRatio="xMidYMid slice"><path d="M0 50H330M0 120H330M70 0V170M170 0V170M270 0V170" stroke="#fff" stroke-width="10" fill="none"/><path id="p1" d="M20 150C80 120 140 140 200 90S280 40 310 20" fill="none" stroke="#14120B33" stroke-width="2"/><path id="p2" d="M310 150C250 130 200 110 150 70S60 30 20 20" fill="none" stroke="#14120B33" stroke-width="2"/><path id="p3" d="M30 60C100 80 160 40 230 70S300 120 320 140" fill="none" stroke="#14120B33" stroke-width="2"/>${['d1','d2','d3'].map(i=>`<g id="${i}"><circle r="11" fill="#FFD21F" opacity=".5" class="pl"/><rect x="-8" y="-4.5" width="16" height="9" rx="4" fill="#14120B"/></g>`).join('')}<circle cx="165" cy="85" r="7" fill="#14120B"/><circle cx="165" cy="85" r="7" fill="#14120B" class="pl"/></svg></div>
+<h2>Choose your ride</h2><div class="hs">${CARS.map((c,i)=>`<div class="vc" onclick="S.cv=${i};go('taxi')">${carSvg(110)}<b>${c[0]}</b><span>${c[3]} away</span><div class="d gold" style="font-size:22px">₹${c[2]}</div></div>`).join('')}</div>
+<h2>Saved places</h2><div class="chips">${[['home','Home'],['pin','Work'],['up','Airport'],['star','Gym']].map(x=>`<button class="cp" onclick="go('pick')">${x[1]}</button>`).join('')}</div>
+<h2>Offers</h2><div class="hs"><div class="of y"><div class="d">₹50 off 3 rides</div><span>Code RIDE50 · expires Dec 20</span></div><div class="of"><div class="d">First bike rental, 20% off</div><span>Code BIKE20</span></div></div>
+<h2>Recent trips</h2>${R('car','Office to Indiranagar','Yesterday · EV Prime','<b>₹178</b>',"go('tripdet')")}${R('up','Airport drop','28 Nov · XL','<b>₹842</b>',"go('tripdet')")}
+${R('shield','Ride safe','Trusted contacts and SOS on every trip',CH,"go('safety')")}
+${TB('taxihub')}</div>`;
+A.taxihub=()=>{[['p1','d1',34],['p2','d2',26],['p3','d3',42]].forEach(x=>ride($('#'+x[0]),$('#'+x[1]),x[2]))};
